@@ -41,7 +41,7 @@ jobs:
         with:
           repository: power4j/maven-public
           ref: main
-          token: ${{ secrets.MAVEN_PUBLIC_TOKEN }}
+          token: ${{ secrets.GH_MAVEN_PUBLIC_TOKEN }}
           path: maven-public
 
       - name: Sync artifacts
