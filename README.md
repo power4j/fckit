@@ -34,3 +34,9 @@ Boot 4 专有 starter 使用 `spring-boot4-starter` 命名（Jasypt、SDE、Trac
 - [Spring Boot 4.2 Jasypt 主密钥配置](docs/public/develop/jasypt-master-key.md)
 - [Jasypt CLI](fist-kit-infra/fist-jasypt/fist-jasypt-cli/README.md)
 - [Jasypt 基础示例](examples/fist-jasypt/README.md)
+
+## Package Repository Hosting
+
+Package repository hosting is graciously provided by [Cloudsmith](https://cloudsmith.com).
+
+<img alt="OSS hosting by cloudsmith" src="https://img.shields.io/badge/OSS%20hosting%20by-cloudsmith-blue?logo=cloudsmith&style=flat-square">
