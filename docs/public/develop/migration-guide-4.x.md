@@ -149,9 +149,13 @@ mvn -o "-Dmaven.repo.local=/path/to/prepared-maven-cache" validate org.apache.ma
 | Servlet MVC 和 WebFlux | 按应用实际 Web 栈核对 starter。当前 Kit 的 Servlet 示例仍使用 `spring-boot-starter-web`，Gateway 模块使用 `spring-boot-starter-webflux`。直接使用 WebFlux 错误处理类的代码应核对 Boot 4 API，例如 `org.springframework.boot.webflux.error.ErrorAttributes`。 |
 | Gateway 和 OpenFeign | Gateway 使用 `spring-cloud-starter-gateway-server-webflux`。依赖自定义 Feign encoder/decoder 的应用需核对 OpenFeign 5 的 `FeignHttpMessageConverters` 装配，再执行真实 HTTP 回归。应用使用的服务发现和熔断依赖由应用显式管理。 |
 | MVC 测试 | 执行 `test-compile` 并启动 MVC 测试上下文。直接使用 `AutoConfigureMockMvc` 时核对 `spring-boot-webmvc-test` 的测试依赖，以及 `org.springframework.boot.webmvc.test.autoconfigure` 下的导入。 |
-| MyBatis Plus | 应用显式声明的 Boot 3 starter 和测试 starter 分别换为 `mybatis-plus-spring-boot4-starter` 和 `mybatis-plus-spring-boot4-starter-test`。Kit 基线为 MyBatis Plus `3.5.16`、MyBatis Spring `4.0.0`。运行依赖和测试依赖分别用依赖树核对。 |
+| MyBatis Plus | 应用显式声明的 Boot 3 starter 和测试 starter 分别换为 `mybatis-plus-spring-boot4-starter` 和 `mybatis-plus-spring-boot4-starter-test`。Kit 基线为 MyBatis Plus `3.5.18.1`、MyBatis Spring `4.1.0`。运行依赖和测试依赖分别用依赖树核对。MyBatis Plus `3.5.18.x` 起仓库基类迁包：`CrudRepository` 由 `com.baomidou.mybatisplus.extension.repository` 迁至 `com.baomidou.mybatisplus.spring.repository`，`ServiceImpl` 由 `com.baomidou.mybatisplus.extension.service.impl` 迁至 `com.baomidou.mybatisplus.spring.service.impl`，类 API 未变，调整 import 即可。应用自己声明的 `mybatis-plus.version` 属性需与 Kit BOM 基线同步，否则应用代码与实际依赖版本错配。 |
 | OpenAPI | 使用与 Web 栈对应的 Springdoc 3 starter。Kit 管理 Springdoc `3.2.1`，使用 `io.swagger.core.v3:swagger-core`。检查显式锁定的旧 Swagger 依赖及实际 OpenAPI 文档输出。已有 Springfox 配置应迁移到 Springdoc。 |
 | OAuth2 Authorization Server | Authorization Server 版本由 Spring Boot BOM 管理。复查应用的显式版本和自定义认证、转换器及 JDBC 授权服务，按实际启用的授权流程验证。 |
+
+### 应用侧版本覆盖与 Kit 升级的联动
+
+应用 POM 中自有的版本属性（如 `mybatis-plus.version`、`excel-spring-boot-starter.version` 等）会**覆盖 Kit BOM 的基线**。升级 Kit 版本时，这些属性必须与 Kit 新基线同步，否则应用代码（编译期引用的类）与实际依赖版本错配，典型故障是迁包类找不到。排查方法：`mvn dependency:tree` 核对实际生效版本，grep 应用 POM 中与 Kit BOM 重叠的版本属性。升级发布说明中的"升级注意"与"依赖升级"小节列出了每次版本的对应适配点（如迁包、更名），按其逐项同步。
 
 ### 调整 `fist-support-test` 依赖
 
