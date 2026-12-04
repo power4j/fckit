@@ -71,4 +71,7 @@ mvn spring-javaformat:validate # 仅校验
 ## 发布
 
 - 版本发布流程见 `docs/public/develop/release-process.md`；变更记录见 `CHANGELOG.md` 与 `docs/public/develop/release-notes-4.x.md`
-- push tag 触发 GitHub Actions（`oss-deploy.yml`）发布到 Maven Central（GPG 签名 + central-publishing 插件）
+- 发布通道（详见 `docs/public/develop/release-process.md`）：
+  - **Cloudsmith（主通道）**：push tag 自动发布到 `power4j/fist4-release`（`cloudsmith-release.yml`）
+  - **Maven Central（手动）**：`oss-deploy.yml` 仅手工触发——org 级 File Count 配额限制，默认不发 Central
+  - **GitHub Pages（应急）**：`pages-release.yml` 手工触发，发布静态仓 `power4j.github.io/maven-public`；snapshot 类需求走此通道
