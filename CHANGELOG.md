@@ -4,6 +4,16 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，并遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### Added
+
+- 新增 `AuthRequestSnapshot`，在认证事件发布时于请求线程快照客户端地址、请求行、请求头、参数、Cookie 等只读请求元数据，供异步事件监听器安全读取。
+
+### Deprecated
+
+- `AbstractAuthEvent.getRequest()` 标记为废弃，异步监听器应改用 `AbstractAuthEvent.getRequestSnapshot()`；原始 `HttpServletRequest` 仅保留给请求线程内的同步监听器兼容使用。
+
 ## [4.0.0-rc3] - 2026-11-27
 
 ### Changed
