@@ -5,7 +5,7 @@ power4j 旗下库通过三个通道发布，Maven Central 不保证有最新版�
 | 通道 | 地址 | 定位 |
 |---|---|---|
 | Maven Central | `https://repo1.maven.org/maven2/` | 版本可能滞后（fist-kit 家族默认不发） |
-| **Cloudsmith**（权威源） | `https://maven.cloudsmith.io/power4j/fist4-release/` | 最新版本一定在这里 |
+| **Cloudsmith**（权威源） | `https://dl.cloudsmith.io/public/power4j/fist4-release/maven/` | 最新版本一定在这里 |
 | GitHub Pages 静态仓 | `https://power4j.github.io/maven-public/` | 应急备用 / SNAPSHOT |
 
 ## 前置说明
@@ -24,7 +24,7 @@ fist-kit 依赖 tile 等同组织库，profile 需要同时声明多个仓库（
     <repositories>
       <repository>
         <id>power4j-fist4</id>
-        <url>https://maven.cloudsmith.io/power4j/fist4-release/</url>
+        <url>https://dl.cloudsmith.io/public/power4j/fist4-release/maven/</url>
         <releases><enabled>true</enabled><updatePolicy>daily</updatePolicy></releases>
         <snapshots><enabled>false</enabled></snapshots>
       </repository>
@@ -71,7 +71,7 @@ mvn -Ppower4j-repos compile
 
 | Nexus proxy 仓 | 远端地址 |
 |---|---|
-| `power4j-fist4` | `https://maven.cloudsmith.io/power4j/fist4-release/` |
+| `power4j-fist4` | `https://dl.cloudsmith.io/public/power4j/fist4-release/maven/` |
 | `power4j-tile` | `https://maven.cloudsmith.io/power4j/tile-release/` |
 | （可选）`power4j-pages` | `https://power4j.github.io/maven-public/` |
 

@@ -6,9 +6,15 @@
 
 ## [Unreleased]
 
+## [4.0.1] - 2026-12-26
+
 ### Added
 
 - 新增 `AuthRequestSnapshot`，在认证事件发布时于请求线程快照客户端地址、请求行、请求头、参数、Cookie 等只读请求元数据，供异步事件监听器安全读取。
+
+### Changed
+
+- 相对 4.0.0-rc4，升级 Redisson 至 `4.9.0`、MyBatis-Plus 至 `3.5.19`、Springdoc OpenAPI 至 `3.3.0`、Spring Boot Admin 至 `4.1.6`、OAuth 2.0 SDK 至 `11.39.1`。
 
 ### Deprecated
 
