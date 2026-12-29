@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- 修复 MyBatis `BaseRepository` 构造查询和更新条件时借用数据库连接、普通查询默认启动事务的问题。内置写方法保留事务。升级前请为依赖原类级事务的自定义写方法显式声明事务，参见[升级说明](docs/public/develop/release-notes-4.x.md#402)。
+
 ## [4.0.1] - 2026-12-26
 
 ### Added
